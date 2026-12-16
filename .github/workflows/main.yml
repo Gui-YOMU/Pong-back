@@ -25,4 +25,4 @@ jobs:
           TEST: ${{secrets.MON_SECRET}}
         run: |
           echo "Tests terminés"
-          echo ${{env.TEST}}
+          echo "$TEST"
