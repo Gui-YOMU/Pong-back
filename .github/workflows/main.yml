@@ -1,0 +1,22 @@
+name: Exécution des tests
+
+on: 
+  push:
+    branches:
+      - td4-back
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupération du projet
+        uses: actions/checkout@v7
+      - name: Installation des dépendances
+        run: npm ci
+      - name: Lancement des tests
+        run: npm run test -- --run --reporter=json --outputFile=./test-results/index.json
+      - name: Enregistrement des résultats des tests
+        uses: actions/upload-artifact@v7
+        with:
+          name: resultats-test
+          path: ./test-results/index.json
