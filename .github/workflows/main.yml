@@ -21,6 +21,8 @@ jobs:
           name: resultats-test
           path: jest-results.json
       - name: Résumé de la phase de test
+        env:
+          TEST: ${{secrets.MON_SECRET}}
         run: |
           echo "Tests terminés"
-          echo ${{secrets.MON_SECRET}}
+          echo ${{env.TEST}}
