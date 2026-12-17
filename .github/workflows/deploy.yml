@@ -1,0 +1,17 @@
+name: Après PR
+
+on: 
+  pull_request:
+    types: closed
+    branches:
+      - main
+
+jobs:
+  call-workflow:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.merged == true
+    env: 
+      GH_TOKEN: ${{secrets.MON_SECRET}}
+    steps:
+      - name: Appel du workflow
+        run: gh workflow run main.yml --repo Gui-YOMU/pong-infra
